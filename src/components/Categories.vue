@@ -77,92 +77,53 @@
 </template>
 
 <script>
-// Import utils from YNAB
-import { utils } from 'ynab';
+import {
+    calculateReshuffle,
+    convertAmount
+} from '../../public/reshuffler-calculations.mjs';
 
 export default {
-  props: ['category_groups', 'accounts'],
-  methods: {
-    // Now we can make this method available to our template
-    // So we can format this milliunits in the correct currency format
-    convertAmount: (amt) => utils.convertMilliUnitsToCurrencyAmount(amt).toFixed(2)
-  },
-  computed: {
-    totalRequest() {
-      let total = 0;
-      let process = true;
-      this.category_groups.forEach(group => {
-        if (group.name === "==Below Is Not Checking==") {
-          process = false;
+    props: ['category_groups', 'accounts'],
+
+    methods: {
+        convertAmount
+    },
+
+    computed: {
+        results() {
+            return calculateReshuffle(
+                this.category_groups,
+                this.accounts
+            );
+        },
+
+        totalRequest() {
+            return this.results.totalRequest;
+        },
+        totalChecking() {
+            return this.results.totalChecking;
+        },
+        totalSavings() {
+            return this.results.totalSavings;
+        },
+        totalCheckingAccount() {
+            return this.results.totalCheckingAccount;
+        },
+        totalSavingsBudgetAccount() {
+            return this.results.totalSavingsBudgetAccount;
+        },
+        totalSavingsTrackingAccount() {
+            return this.results.totalSavingsTrackingAccount;
+        },
+        clearedSavingsBudgetAccount() {
+            return this.results.clearedSavingsBudgetAccount;
+        },
+        clearedSavingsTrackingAccount() {
+            return this.results.clearedSavingsTrackingAccount;
+        },
+        clearedCheckingAccount() {
+            return this.results.clearedCheckingAccount;
         }
-        if (group.name === "==Below is Savings==") {
-          process = true;
-        }
-        if (process) {
-          if (group.hidden === false && group.name !== "Internal Master Category") {
-            total += group.categories.reduce((ac, cat) => ac + cat.balance, 0);
-          }
-        }
-      });
-      return total;
-    },
-    totalChecking() {
-      let total = 0;
-      let process = true;
-      this.category_groups.forEach(group => {
-        if (group.name === "==Below Is Not Checking==") {
-          process = false;
-        }
-        if (process) {
-          if (group.hidden === false && group.name !== "Internal Master Category") {
-            total += group.categories.reduce((ac, cat) => ac + cat.balance, 0);
-          }
-        }
-      });
-      return total;
-    },
-    totalSavings() {
-      let total = 0;
-      let process = false;
-      this.category_groups.forEach(group => {
-        if (group.name === "==Below is Savings==") {
-          process = true;
-        }
-        if (process) {
-          if (group.hidden === false && group.name !== "Internal Master Category") {
-            total += group.categories.reduce((ac, cat) => ac + cat.balance, 0);
-          }
-        }
-      });
-      return total;
-    },
-    getCheckingAccounts() {
-      return this.accounts.filter((item) => item.note && item.note.includes("YSRC"));
-    },
-    getSavingsBudgetAccounts() {
-      return this.accounts.filter((item) => item.note && item.note.includes("YSRS") && item.on_budget);
-    },
-    getSavingsTrackingAccounts() {
-      return this.accounts.filter((item) => item.note && item.note.includes("YSRS") && !item.on_budget);
-    },
-    totalCheckingAccount() {
-      return this.getCheckingAccounts.reduce((ac, it) => ac + it.balance, 0);
-    },
-    totalSavingsBudgetAccount() {
-      return this.getSavingsBudgetAccounts.reduce((ac, it) => ac + it.balance, 0);
-    },
-    totalSavingsTrackingAccount() {
-      return this.getSavingsTrackingAccounts.reduce((ac, it) => ac + it.balance, 0);
-    },
-    clearedSavingsBudgetAccount() {
-      return this.getSavingsBudgetAccounts.reduce((ac, it) => ac + it.cleared_balance, 0);
-    },
-    clearedSavingsTrackingAccount() {
-      return this.getSavingsTrackingAccounts.reduce((ac, it) => ac + it.cleared_balance, 0);
-    },
-    clearedCheckingAccount() {
-      return this.getCheckingAccounts.reduce((ac, it) => ac + it.cleared_balance, 0);
     }
-  }
 }
 </script>
