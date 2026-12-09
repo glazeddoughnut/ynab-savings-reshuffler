@@ -13,10 +13,20 @@
     <h1>Where Did the Savings Go?</h1>
 
     <div id="loading">Loading...</div>
-    <div id="error" class="error" hidden></div>
-    <div id="months"></div>
+
+    <div id="authorization" hidden>
+      <p>Authorize access to your YNAB plan to view savings information.</p>
+      <button id="authorize-button">Connect to YNAB</button>
+    </div>
+
+    <div id="error" class="error" hidden>
+      <p id="error-message"></p>
+      <button id="retry-button">Reconnect to YNAB</button>
+    </div>
+
+    <div id="months" hidden></div>
   </main>
 
-  <script src="savings.js"></script>
+  <script type="module" src="savings.js"></script>
 </body>
 </html>

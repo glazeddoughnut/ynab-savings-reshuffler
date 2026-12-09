@@ -1,8 +1,8 @@
+import { authorize, findToken, clearToken, ynabGet } from './ynab-api.js';
 import {
     calculateReshuffle,
     convertAmount
-} from './reshuffler-calculations.mjs';
-import { authorize, findToken, clearToken, ynabGet } from './ynab-api.js';
+} from './reshuffler-calculations.js';
 
 function showSection(sectionId) {
     const sections = [

@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import {
     calculateReshuffle,
     convertAmount
-} from '../public/reshuffler-calculations.mjs';
+} from '../public/reshuffler-calculations.js';
 
 function group(name, balance, hidden = false) {
     return {
