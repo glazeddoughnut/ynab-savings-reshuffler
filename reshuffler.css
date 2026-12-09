@@ -1,0 +1,12 @@
+[hidden] {
+    display: none !important;
+}
+
+.highlight-balance {
+    background-color: lightgray;
+}
+
+#budget-list button {
+    display: block;
+    margin-bottom: 0.5rem;
+}
