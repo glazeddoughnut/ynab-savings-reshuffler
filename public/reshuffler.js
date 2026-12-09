@@ -2,6 +2,7 @@ import {
     calculateReshuffle,
     convertAmount
 } from './reshuffler-calculations.mjs';
+import { authorize, findToken, clearToken, ynabGet } from './ynab-api.js';
 
 function showSection(sectionId) {
     const sections = [
@@ -16,84 +17,16 @@ function showSection(sectionId) {
     }
 }
 
-const clientId = 'StgBpyLMILlKbMk0QwA1iWeeQJ6RjV-DljlJYC-s1-k';
-const redirectUri = window.location.origin + window.location.pathname;
-const apiUrl = 'https://api.ynab.com/v1';
-const tokenKey = 'ynab_reshuffler_access_token';
-
-let token = null;
-
-function authorize() {
-    const state = crypto.randomUUID();
-
-    sessionStorage.setItem('ynab_oauth_state', state);
-
-    const params = new URLSearchParams({
-        client_id: clientId,
-        redirect_uri: redirectUri,
-        response_type: 'token',
-        scope: 'read-only',
-        state
-    });
-
-    window.location.replace(
-        `https://app.ynab.com/oauth/authorize?${params}`
-    );
-}
-
-function findToken() {
-    const params = new URLSearchParams(
-        window.location.hash.substring(1));
-
-    if (params.has('access_token') || params.has('error')) {
-        history.replaceState(null, '', window.location.pathname);
-
-        const expectedState =
-            sessionStorage.getItem('ynab_oauth_state');
-
-        sessionStorage.removeItem('ynab_oauth_state');
-
-        if (!expectedState || params.get('state') !== expectedState) {
-            throw new Error('Invalid authorization state.');
-        }
-
-        if (params.has('error')) {
-            throw new Error('YNAB authorization failed.');
-        }
-
-        const accessToken = params.get('access_token');
-
-        sessionStorage.setItem(tokenKey, accessToken);
-
-        return accessToken;
-    }
-
-    return sessionStorage.getItem(tokenKey);
-}
-
-async function ynabGet(path) {
-    const response = await fetch(`${apiUrl}${path}`, {
-        headers: {
-            Authorization: `Bearer ${token}`
-        }
-    });
-
-    const result = await response.json();
-
-    if (!response.ok) {
-        throw new Error(
-            result.error?.detail ?? `YNAB API error: ${response.status}`
-        );
-    }
-
-    return result.data;
-}
-
 function showError(error) {
     document.getElementById('error-message').textContent =
         error.message;
 
     showSection('error');
+}
+
+function resetToken() {
+    clearToken();
+    showSection('authorization');
 }
 
 async function loadDefaultPlan() {
@@ -118,17 +51,9 @@ async function loadDefaultPlan() {
     }
 }
 
-function resetToken() {
-    sessionStorage.removeItem(tokenKey);
-    token = null;
-    showSection('authorization');
-}
-
 async function initialize() {
     try {
-        token = findToken();
-
-        if (token) {
+        if (findToken()) {
             await loadDefaultPlan();
         } else {
             showSection('authorization');
