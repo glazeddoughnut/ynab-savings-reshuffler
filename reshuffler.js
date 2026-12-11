@@ -1,8 +1,6 @@
 import { authorize, findToken, clearToken, ynabGet } from './ynab-api.js';
-import {
-    calculateReshuffle,
-    convertAmount
-} from './reshuffler-calculations.js';
+import { calculateReshuffle } from './reshuffler-calculations.js';
+import { formatCurrency } from './ynab-formatters.js';
 
 function showSection(sectionId) {
     const sections = [
@@ -93,24 +91,24 @@ function renderResults(result) {
     body.innerHTML = `
         <tr>
             <td>Budget</td>
-            <td class="highlight-balance">${convertAmount(totalChecking)}</td>
-            <td class="highlight-balance">${convertAmount(totalSavings)}</td>
+            <td class="highlight-balance">${formatCurrency(totalChecking)}</td>
+            <td class="highlight-balance">${formatCurrency(totalSavings)}</td>
             <td></td>
             <td></td>
-            <td class="highlight-balance">${convertAmount(totalRequest)}</td>
+            <td class="highlight-balance">${formatCurrency(totalRequest)}</td>
         </tr>
         <tr>
             <td>Accounts</td>
-            <td>${convertAmount(totalCheckingAccount)}</td>
-            <td class="highlight-balance">${convertAmount(totalSavingsBudgetAccount)}</td>
-            <td class="highlight-balance">${convertAmount(totalSavingsTrackingAccount)}</td>
-            <td class="highlight-balance">${convertAmount(totalSavingsAccount)}</td>
-            <td>${convertAmount(totalAccounts)}</td>
+            <td>${formatCurrency(totalCheckingAccount)}</td>
+            <td class="highlight-balance">${formatCurrency(totalSavingsBudgetAccount)}</td>
+            <td class="highlight-balance">${formatCurrency(totalSavingsTrackingAccount)}</td>
+            <td class="highlight-balance">${formatCurrency(totalSavingsAccount)}</td>
+            <td>${formatCurrency(totalAccounts)}</td>
         </tr>
         <tr>
             <td>Difference</td>
-            <td>${convertAmount(checkingDifference)}</td>
-            <td>${convertAmount(savingsDifference)}</td>
+            <td>${formatCurrency(checkingDifference)}</td>
+            <td>${formatCurrency(savingsDifference)}</td>
             <td></td>
             <td></td>
             <td></td>
@@ -124,22 +122,22 @@ function renderResults(result) {
 
     if (transferDirection === 'savingsToChecking') {
         recommendation.textContent =
-            `Please move ${convertAmount(transferAmount)} ` +
+            `Please move ${formatCurrency(transferAmount)} ` +
             `from savings to checking at the bank to cover all budgeted amounts.`;
     } else if (transferDirection === 'checkingToSavings') {
         recommendation.textContent =
-            `Please move ${convertAmount(transferAmount)} ` +
+            `Please move ${formatCurrency(transferAmount)} ` +
             `from checking to savings at the bank to earn more interest.`;
     } else {
         recommendation.textContent = '';
     }
 
     document.getElementById('cleared-savings').textContent =
-        convertAmount(clearedSavingsBudgetAccount +
+        formatCurrency(clearedSavingsBudgetAccount +
             clearedSavingsTrackingAccount);
 
     document.getElementById('cleared-checking').textContent =
-        convertAmount(clearedCheckingAccount);
+        formatCurrency(clearedCheckingAccount);
 }
 
 document.getElementById('authorize-button')

@@ -3,25 +3,17 @@ import {
   getInterestingExpenses,
   calculateSavingsSummary
 } from './savings-calculations.js';
+import { formatCurrency } from './ynab-formatters.js';
 
 const savingsAccountName = 'Affinity MM Budget';
 const lookbackDays = 360;
 const bigTicketThreshold = 500000;
-
-const currency = new Intl.NumberFormat("en-US", {
-  style: "currency",
-  currency: "USD"
-});
 
 const monthFormatter = new Intl.DateTimeFormat('en-US', {
   month: 'long',
   year: 'numeric',
   timeZone: 'UTC'
 });
-
-function formatCurrency(amount) {
-  return currency.format(amount / 1000);
-}
 
 function formatDate(date) {
   const year = date.getFullYear();
