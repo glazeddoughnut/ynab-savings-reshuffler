@@ -1,11 +1,59 @@
+#results > h2 {
+    margin-top: 0;
+}
+
 .highlight-balance {
     background: var(--accent-soft);
     font-weight: 600;
 }
 
+.table th:not(:first-child),
 .table td:not(:first-child) {
     text-align: right;
+}
+
+.table td {
     white-space: nowrap;
+}
+
+.table tbody tr:last-child {
+    font-weight: 600;
+}
+
+.table tbody tr:last-child td {
+    border-top: 2px solid var(--border);
+}
+
+#transfer-recommendation {
+    margin: 24px 0;
+}
+
+.reconciliation-grid {
+    display: grid;
+    grid-template-columns:
+        repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+    gap: 16px;
+}
+
+.reconciliation-card {
+    background: var(--background);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+}
+
+.reconciliation-card strong {
+    display: block;
+    font-size: 1.75rem;
+    color: var(--accent);
+    font-variant-numeric: tabular-nums;
+    margin: 6px 0;
+}
+
+.reconciliation-card p {
+    margin: 0;
+    font-size: 0.85rem;
+    color: var(--muted);
 }
 
 .configuration {

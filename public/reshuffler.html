@@ -76,19 +76,23 @@
 
             <h3>Reconciliation</h3>
 
-            <p>
-                If Savings balance at Affinity =
-                <strong id="cleared-savings"></strong>
-                then both Budget and Tracking YNAB savings
-                accounts reconcile at current amounts.
+            <p class="muted">
+                Compare these cleared balances against your bank.
             </p>
 
-            <p>
-                If Checking balance at Affinity =
-                <strong id="cleared-checking"></strong>
-                then the YNAB Checking account reconciles
-                at the current amount.
-            </p>
+            <div class="reconciliation-grid">
+                <div class="reconciliation-card">
+                    <span class="muted">Cleared Savings</span>
+                    <strong id="cleared-savings"></strong>
+                    <p>Combined budget and tracking savings accounts.</p>
+                </div>
+
+                <div class="reconciliation-card">
+                    <span class="muted">Cleared Checking</span>
+                    <strong id="cleared-checking"></strong>
+                    <p>YNAB checking account balance.</p>
+                </div>
+            </div>
 
             <details class="configuration">
                 <summary>Account and category configuration</summary>
