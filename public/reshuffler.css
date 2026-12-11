@@ -67,3 +67,15 @@
 .configuration summary {
     cursor: pointer;
 }
+
+.callout.savings-to-checking {
+    background: #fef2f2;
+    border-left-color: #dc2626;
+    color: #991b1b;
+}
+
+.callout.checking-to-savings {
+    background: #ecfdf5;
+    border-left-color: #059669;
+    color: #065f46;
+}

@@ -120,6 +120,16 @@ function renderResults(result) {
 
     recommendation.hidden = !transferDirection;
 
+    recommendation.classList.toggle(
+        'savings-to-checking',
+        transferDirection === 'savingsToChecking'
+    );
+
+    recommendation.classList.toggle(
+        'checking-to-savings',
+        transferDirection === 'checkingToSavings'
+    );
+
     if (transferDirection === 'savingsToChecking') {
         recommendation.textContent =
             `Please move ${formatCurrency(transferAmount)} ` +
