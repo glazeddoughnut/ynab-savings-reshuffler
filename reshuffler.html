@@ -1,49 +1,60 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>YNAB Savings Reshuffler</title>
 
-    <link rel="stylesheet"
-          href="https://stackpath.bootstrapcdn.com/bootswatch/4.3.1/flatly/bootstrap.min.css">
-
+    <link rel="stylesheet" href="https://erinpotter.com/css/site.css">
     <link rel="stylesheet" href="reshuffler.css">
 </head>
-<body>
-    <header class="navbar navbar-dark bg-primary mb-3">
-        <div class="container">
-            <span class="navbar-brand">YNAB Savings Reshuffler</span>
-        </div>
-    </header>
 
+<body data-theme="erin">
     <main class="container">
 
-        <section id="loading" hidden>
-            <h1 class="display-4">Loading...</h1>
-        </section>
+        <header class="page-header">
+            <a class="back-link" href="https://erinpotter.com/projects.html">
+                ← Erin's Projects
+            </a>
 
-        <section id="error" hidden>
-            <h1 class="display-4">Oops!</h1>
-            <p id="error-message" class="lead"></p>
-            <button id="retry-button" class="btn btn-primary">
-                Try Again &gt;
-            </button>
-        </section>
-
-        <section id="authorization" hidden>
-            <h2>Hello!</h2>
-            <p class="lead">
-                If you would like to use this App,
-                please authorize with YNAB!
+            <h1>YNAB Savings Reshuffler</h1>
+            <p class="subtitle">
+                Keep your budget and bank balances aligned.
             </p>
-            <button id="authorize-button" class="btn btn-primary">
-                Authorize This App With YNAB &gt;
+
+            <nav class="app-nav">
+                <a href="index.html">YNAB Utilities</a>
+                <a href="reshuffler.html" aria-current="page">Reshuffler</a>
+                <a href="savings.html">Savings</a>
+            </nav>
+        </header>
+
+        <section id="loading" class="panel" hidden>
+            <p>Loading...</p>
+        </section>
+
+        <section id="error" class="error" hidden>
+            <h2>Oops!</h2>
+            <p id="error-message"></p>
+            <button id="retry-button" class="btn">
+                Reconnect to YNAB
             </button>
         </section>
 
-        <section id="results" hidden>
-            <h5>Categories</h5>
+        <section id="authorization" class="panel" hidden>
+            <h2>Connect to YNAB</h2>
+            <p>
+                Authorize read-only access to your YNAB plan
+                to view your savings recommendations.
+            </p>
+            <button id="authorize-button" class="btn">
+                Connect to YNAB
+            </button>
+        </section>
+
+        <section id="results" class="panel" hidden>
+            <h2>Budget &amp; Account Balances</h2>
 
             <div class="table-responsive">
                 <table class="table">
@@ -61,45 +72,50 @@
                 </table>
             </div>
 
-            <h4 id="transfer-recommendation" hidden></h4>
+            <h4 id="transfer-recommendation" class="callout" hidden></h4>
+
+            <h3>Reconciliation</h3>
 
             <p>
                 If Savings balance at Affinity =
-                <span id="cleared-savings"></span>
+                <strong id="cleared-savings"></strong>
                 then both Budget and Tracking YNAB savings
                 accounts reconcile at current amounts.
             </p>
 
             <p>
                 If Checking balance at Affinity =
-                <span id="cleared-checking"></span>
+                <strong id="cleared-checking"></strong>
                 then the YNAB Checking account reconciles
                 at the current amount.
             </p>
 
-            <p>
-                Checking accounts have "YSRC" in their note.<br>
-                Savings accounts have "YSRS" in their note.<br>
-                Category groups above the group called
-                "==Below Is Not Checking==" are checking.<br>
-                Category groups below the group called
-                "==Below is Savings==" are savings.
-            </p>
+            <details class="configuration">
+                <summary>Account and category configuration</summary>
+                <p>
+                    Checking accounts have "YSRC" in their note.<br>
+                    Savings accounts have "YSRS" in their note.<br>
+                    Category groups above the group called
+                    "==Below Is Not Checking==" are checking.<br>
+                    Category groups below the group called
+                    "==Below is Savings==" are savings.
+                </p>
+            </details>
         </section>
 
-        <footer class="pt-4 my-md-5 border-top">
-            <h2>Privacy Policy</h2>
+        <footer class="site-footer">
+            <h3>Privacy Policy</h3>
             <p>
                 This application processes YNAB data in your
                 browser and does not transmit your financial
                 data to another service.
             </p>
-            <small class="text-muted">MADE BY</small>
-            <h5>Erin Potter</h5>
+            <p>Made by Erin Potter</p>
         </footer>
 
     </main>
 
     <script type="module" src="reshuffler.js"></script>
 </body>
+
 </html>
