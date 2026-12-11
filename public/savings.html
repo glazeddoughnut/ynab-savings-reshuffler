@@ -1,32 +1,64 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Where Did the Savings Go?</title>
 
-  <link rel="stylesheet" href="savings.css">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Where Did the Savings Go?</title>
+
+    <link rel="stylesheet" href="https://erinpotter.com/css/site.css">
+    <link rel="stylesheet" href="savings.css">
 </head>
 
-<body>
-  <main class="container">
-    <h1>Where Did the Savings Go?</h1>
+<body data-theme="erin">
+    <main class="container">
 
-    <div id="loading">Loading...</div>
+        <header class="page-header">
+            <a class="back-link" href="https://erinpotter.com/projects.html">
+                ← Erin's Projects
+            </a>
 
-    <div id="authorization" hidden>
-      <p>Authorize access to your YNAB plan to view savings information.</p>
-      <button id="authorize-button">Connect to YNAB</button>
-    </div>
+            <h1>Where Did the Savings Go?</h1>
+            <p class="subtitle">
+                Understand your savings balance and significant expenses.
+            </p>
 
-    <div id="error" class="error" hidden>
-      <p id="error-message"></p>
-      <button id="retry-button">Reconnect to YNAB</button>
-    </div>
+            <nav class="app-nav">
+                <a href="index.html">YNAB Utilities</a>
+                <a href="reshuffler.html">Reshuffler</a>
+                <a href="savings.html" aria-current="page">Savings</a>
+            </nav>
+        </header>
 
-    <div id="months" hidden></div>
-  </main>
+        <div id="loading" class="panel">Loading...</div>
 
-  <script type="module" src="savings.js"></script>
+        <div id="authorization" class="panel" hidden>
+            <h2>Connect to YNAB</h2>
+            <p>
+                Authorize access to your YNAB plan
+                to view savings information.
+            </p>
+            <button id="authorize-button" class="btn">
+                Connect to YNAB
+            </button>
+        </div>
+
+        <div id="error" class="error" hidden>
+            <p id="error-message"></p>
+            <button id="retry-button" class="btn">
+                Reconnect to YNAB
+            </button>
+        </div>
+
+        <div id="months" hidden></div>
+
+        <footer class="site-footer">
+            Made by Erin Potter
+        </footer>
+
+    </main>
+
+    <script type="module" src="savings.js"></script>
 </body>
+
 </html>
